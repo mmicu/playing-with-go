@@ -79,4 +79,78 @@ func main() {
 		// Runtime error:
 		// i.Abs()
 	}
+
+	// The empty interface
+	//
+	// The interface type that specifies zero methods is known as the empty interface:
+	//
+	// ```
+	// interface{}
+	// ```
+	//
+	// An empty interface may hold values of any type.
+	// Empty interfaces are used by code that handles values of unknown type. For example, `fmt.Print` takes any number of arguments of type `interface{}`.
+	{
+		var i interface{}
+		fmt.Printf("(%v, %T)\n", i, i)
+
+		i = "Hello, world!"
+		fmt.Printf("(%v, %T)\n", i, i)
+
+		i = 10
+		fmt.Printf("(%v, %T)\n", i, i)
+	}
+
+	// Type assertions
+	//
+	// A type assertion provides access to an interface value's underlying concrete value.
+	//
+	// ```
+	// t := i.(T)
+	// ```
+	//
+	// If `i` does not hold a `T`, the statement will trigger a `panic`.
+	//
+	// To test whether an interface value holds a specific type, a type assertion can return two values: the underlying value and a boolean value that reports whether the assertion succeeded.
+	//
+	// ```
+	// t, ok := i.(T)
+	// ```
+	//
+	{
+		var i interface{} = "hello"
+
+		s := i.(string)
+		fmt.Println(s)
+
+		s, ok := i.(string)
+		fmt.Println(s, ok)
+
+		f, ok := i.(float64)
+		fmt.Println(f, ok)
+
+		// panic.
+		// f = i.(float64)
+	}
+
+	// Type switches
+	//
+	// A type switch is a construct that permits several type assertions in series.
+	// The cases in a type switch specify types (not values), and those values are compared against the type of the value held by the given interface value.
+	{
+		do := func(i interface{}) {
+			switch v := i.(type) {
+			case int:
+				fmt.Printf("Twice %v is %v\n", v, v*2)
+			case string:
+				fmt.Printf("%q is %v bytes long\n", v, len(v))
+			default:
+				fmt.Printf("I don't know about type %T!\n", v)
+			}
+		}
+
+		do(1)
+		do("hi")
+		do(true)
+	}
 }
