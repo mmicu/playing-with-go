@@ -7,3 +7,5 @@
 ## [Flow control statements: for, if, else, switch and defer](https://go.dev/tour/flowcontrol)
 
 ## [More types: structs, slices, and maps](https://go.dev/tour/moretypes)
+
+## [Methods and interfaces](https://go.dev/tour/methods)
